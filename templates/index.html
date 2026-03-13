@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Human Face Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Human Face Generator</h1>
+            <p>Generate realistic human faces using Deep Convolutional GANs</p>
+        </header>
+
+        <main>
+            <div class="display-card">
+                <div class="image-container">
+                    <img id="generated-face" src="https://via.placeholder.com/256?text=Generating..." alt="Generated Face">
+                    <div id="loader" class="loader hidden"></div>
+                </div>
+                
+                <div class="controls">
+                    <button id="generate-btn" class="primary-btn">Generate New Face</button>
+                    <button id="download-btn" class="secondary-btn">Download Image</button>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>About the Model</h3>
+                <p>This application uses a DCGAN (Deep Convolutional Generative Adversarial Network) trained on the CelebA dataset. It learns to map random noise into high-fidelity 64x64 face images.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 AI Face Generator | Powered by PyTorch & Flask</p>
+        </footer>
+    </div>
+
+    <script>
+        const generateBtn = document.getElementById('generate-btn');
+        const faceImg = document.getElementById('generated-face');
+        const loader = document.getElementById('loader');
+        const downloadBtn = document.getElementById('download-btn');
+
+        async function generateFace() {
+            try {
+                loader.classList.remove('hidden');
+                generateBtn.disabled = true;
+                
+                const response = await fetch('/generate');
+                const data = await response.json();
+                
+                faceImg.src = `data:image/png;base64,${data.image}`;
+                loader.classList.add('hidden');
+                generateBtn.disabled = false;
+            } catch (error) {
+                console.error('Error generating face:', error);
+                alert('Failed to generate face. Please try again.');
+                loader.classList.add('hidden');
+                generateBtn.disabled = false;
+            }
+        }
+
+        generateBtn.addEventListener('click', generateFace);
+        
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.href = faceImg.src;
+            link.download = 'generated_face.png';
+            link.click();
+        });
+
+        // Generate initial face
+        window.addEventListener('DOMContentLoaded', generateFace);
+    </script>
+</body>
+</html>
