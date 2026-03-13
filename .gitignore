@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Dataset (CRITICAL: Do not upload CelebA)
+img_align_celeba/
+dataset/
+data/
+*.zip
+
+# Checkpoints and outputs
+# User wants 'complete application' so we'll include the final weights
+# But we can ignore the intermediate ones to save space
+# checkpoints/
+# checkpoints/checkpoint_epoch_1.pth
+# checkpoints/checkpoint_epoch_2.pth
+# checkpoints/checkpoint_epoch_3.pth
+# checkpoints/checkpoint_epoch_4.pth
+# checkpoints/checkpoint_epoch_5.pth
+
+# Logs
+logs/
+*.log
+events.out.tfevents.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
